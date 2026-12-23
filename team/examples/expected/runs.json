@@ -1,0 +1,94 @@
+{
+  "synthetic": true,
+  "runs": [
+    {
+      "sample": "shared-input",
+      "source": "export.sql",
+      "checker": "check-query",
+      "artifact": "export.sql",
+      "sourceSha256": "79f38814f1f5482b65a32b00dd9493e75471e37282f4c722afdd7ff06cbd7c7b",
+      "checkerSha256": "b2dede993ef981c1f788c005413e245582e70af75ba6721363289e1b870ac5ba",
+      "sha256": "1834092d91796901c5d96e6dc1f789b37b6ebaa536472d3fb9304f323b4762cb",
+      "inputs": [
+        "user",
+        "runtime-context"
+      ],
+      "turn": "completed",
+      "steps": [
+        {
+          "op": "author",
+          "member": "codex",
+          "versionBefore": 0,
+          "versionAfter": 1,
+          "ok": false,
+          "resumed": false,
+          "check": "Missing task_id header"
+        },
+        {
+          "op": "author",
+          "member": "codex",
+          "versionBefore": 1,
+          "versionAfter": 2,
+          "ok": true,
+          "resumed": true
+        },
+        {
+          "op": "review",
+          "member": "agy",
+          "versionBefore": 2,
+          "versionAfter": 2,
+          "ok": true,
+          "resumed": false
+        },
+        {
+          "op": "deliver",
+          "member": "leader",
+          "versionBefore": 2,
+          "versionAfter": 2,
+          "ok": true,
+          "resumed": false
+        }
+      ]
+    },
+    {
+      "sample": "shared-input",
+      "source": "tasks.json",
+      "checker": "check-csv",
+      "artifact": "tasks.csv",
+      "sourceSha256": "e6980153f8e8c27f64a02bc5497e73a87fa86baacbf2f7d69ee2fa5f28f4b63b",
+      "checkerSha256": "9063daefac3309be0391b5a0a5ef1d43425d2e199c60bbe983c62a793e383035",
+      "sha256": "f8386140cef156373075f93fa33cffd949cca94eacdd68640fba424652713c34",
+      "inputs": [
+        "user",
+        "runtime-context"
+      ],
+      "turn": "completed",
+      "steps": [
+        {
+          "op": "author",
+          "member": "codex",
+          "versionBefore": 0,
+          "versionAfter": 1,
+          "ok": true,
+          "resumed": false
+        },
+        {
+          "op": "review",
+          "member": "agy",
+          "versionBefore": 1,
+          "versionAfter": 1,
+          "ok": true,
+          "resumed": false
+        },
+        {
+          "op": "deliver",
+          "member": "leader",
+          "versionBefore": 1,
+          "versionAfter": 1,
+          "ok": true,
+          "resumed": false
+        }
+      ]
+    }
+  ]
+}

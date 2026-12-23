@@ -1,0 +1,26 @@
+{
+  "name": "bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coordinate Codex CLI and agy from one desktop conversation on macOS.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samuelj1519/bridge.git"
+  },
+  "homepage": "https://github.com/samuelj1519/bridge#readme",
+  "bugs": "https://github.com/samuelj1519/bridge/issues",
+  "engines": {
+    "node": ">=26"
+  },
+  "os": [
+    "darwin"
+  ],
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "test": "node tools/test.mjs",
+    "preview": "node checks/console-preview.mjs",
+    "setup:native": "npm ci --prefix team/native --ignore-scripts --no-audit --no-fund",
+    "test:go": "go test -mod=readonly ./..."
+  }
+}

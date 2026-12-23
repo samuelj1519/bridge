@@ -1,0 +1,11 @@
+{
+  "platformEntries": [
+    {"order":"A", "id":"P1", "kind":"payment", "amount":1000, "status":"posted"},
+    {"order":"A", "id":"P1", "kind":"payment", "amount":1000, "status":"posted"},
+    {"order":"A", "id":"R1", "kind":"refund", "amount":200, "status":"pending"},
+    {"order":"B", "id":"P2", "kind":"payment", "amount":0, "status":"posted"},
+    {"order":"C", "id":"P3", "kind":"payment", "amount":900, "status":"posted"},
+    {"order":"C", "id":"R2", "kind":"refund", "amount":15, "status":"voided"}
+  ],
+  "storeReports": {"A":800, "B":null, "C":900}
+}

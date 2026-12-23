@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem with a synthetic example.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues, follow [SECURITY.md](https://github.com/samuelj1519/bridge/blob/main/SECURITY.md).
+        Leave out account names, credentials, private files, session links, terminal dumps and run directories.
+  - type: dropdown
+    id: entry
+    attributes:
+      label: Where did this happen?
+      options:
+        - Codex Desktop
+        - DeepSeek Harness Desktop
+        - DSH headless
+        - Offline checks or preview
+        - Single-worker tools
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Versions and mode
+      description: Include Bridge, macOS, Node, hc, both CLIs, desktop version and whether you used --native or --compact.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps using public sample data
+      description: Include the expected behavior, actual result and the last confirmed stage.
+    validations:
+      required: true

@@ -1,0 +1,54 @@
+#!/usr/bin/python3 -IB
+"""Exercise the CSV export query against an ephemeral, read-only fixture."""
+import csv
+import io
+import sqlite3
+import sys
+
+query = sys.stdin.read()
+if len(query) > 4096:
+    sys.exit("Provide a single export query of at most 4096 characters.")
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE tasks(id INTEGER PRIMARY KEY, project TEXT, state TEXT)")
+tasks = [(7 * n + 3, "B" if n in (2, 12) else "A", "done" if n in (5, 15) else "open")
+         for n in range(27)]
+tasks.extend((7 * n + 3, "D", "open") for n in range(27, 64))
+db.executemany("INSERT INTO tasks VALUES (?,?,?)", tasks[::-1])
+# INTEGER PRIMARY KEY normally scans in ascending order even without ORDER BY.
+db.execute("PRAGMA reverse_unordered_selects=ON")
+db.execute("PRAGMA query_only=ON")
+
+
+def authorize(action, table, column, schema, trigger):
+    if action == sqlite3.SQLITE_SELECT:
+        return sqlite3.SQLITE_OK
+    if action == sqlite3.SQLITE_READ and table == "tasks" and column in ("id", "project", "state"):
+        return sqlite3.SQLITE_OK
+    return sqlite3.SQLITE_DENY
+
+
+db.set_authorizer(authorize)
+db.set_progress_handler(lambda: 1, 10000)
+for project, state in (("A", "open"), ("A", "done"), ("B", "open"), ("C", "open"), ("D", "open")):
+    expected = [i for i, p, s in tasks if (p, s) == (project, state)]
+    for offset in (0, 10, 20, 30):
+        try:
+            cursor = db.execute(query, dict(project=project, state=state, offset=offset, size=10))
+            rows = cursor.fetchmany(len(tasks) + 1)
+        except (sqlite3.Error, sqlite3.Warning) as error:
+            sys.exit("Use one read-only SELECT without functions, writes or other data sources. " + str(error)[:120])
+        if not cursor.description:
+            sys.exit("The query returned no result set.")
+        if rows != [(i,) for i in expected]:
+            sys.exit(f"{project}/{state} page {offset//10+1} expected {len(expected)} rows, got {len(rows)} rows. Check filters, pagination and numeric order.")
+        names = [col[0] for col in cursor.description]
+        if names != ["task_id"]:
+            sys.exit("The CSV reader requires the header task_id. Alias the id column accordingly.")
+        output = io.StringIO()
+        writer = csv.writer(output)
+        writer.writerow(names)
+        writer.writerows(rows)
+        if output.getvalue().splitlines() != ["task_id", *map(str, expected)]:
+            sys.exit("CSV rows do not match the expected output.")
+print("Passed 5 filters × 4 starting pages. A/open returned 23 rows, D/open 37, A/done and B/open 2 each, C/open 0.")

@@ -1,0 +1,19 @@
+#!/usr/bin/python3 -IB
+import csv
+import re
+import sys
+
+try:
+    rows = csv.reader(sys.stdin, strict=True)
+    if next(rows, None) != ["order", "platform", "store"]:
+        sys.exit("Expected CSV header order,platform,store.")
+    previous = ""
+    for row in rows:
+        if len(row) != 3 or not re.fullmatch("[A-Z]+", row[0]) or row[0] <= previous:
+            sys.exit("Use three columns per row and unique order IDs in ascending order.")
+        if not any(row[1:]) or any(cell and not re.fullmatch("-?[0-9]+", cell) for cell in row[1:]):
+            sys.exit("Use integer cents and leave unreported amounts blank.")
+        previous = row[0]
+except csv.Error:
+    sys.exit("Malformed CSV. Check for unmatched quotes.")
+print("CSV structure, amount format and order passed. Verify order IDs and amounts independently.")

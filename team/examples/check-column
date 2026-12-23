@@ -1,0 +1,11 @@
+#!/usr/bin/python3 -IB
+from pathlib import Path
+import sys
+
+source = Path(__file__).with_name('column.sql').read_bytes()
+expected = source.replace(b'SELECT id FROM', b'SELECT id AS task_id FROM')
+if source == expected:
+    sys.exit(2)
+if sys.stdin.buffer.read() != expected:
+    sys.exit("Change only the specified column name. Preserve all other bytes, including one final LF.")
+print("Only the result column name changed.")

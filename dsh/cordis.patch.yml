@@ -1,0 +1,4 @@
+- insert:
+    - id: bridge-single-managed
+      name: bridge-single
+      disabled: !!js "ctx.get('profileContext')?.name !== 'desktop' || !process.env.BRIDGE_ROOT?.startsWith('/')"

@@ -1,0 +1,14 @@
+#!/usr/bin/python3 -IB
+import csv
+import sys
+
+expected = [1,4,5,7,8,9,12,14,15,17,20,22,24,29,31,42,47,55,63,78,88,93,111]
+try:
+    lines = [row[0] if len(row) == 1 else "" for row in csv.reader(sys.stdin, strict=True)]
+except csv.Error:
+    sys.exit("Malformed CSV. Check for unmatched quotes.")
+if not lines or lines[0] != "id" or not all(row.isascii() and row.isdecimal() for row in lines[1:]):
+    sys.exit("Use the header id and one decimal ID per row. Omit code fences and commentary.")
+if lines[1:] != list(map(str, expected)):
+    sys.exit("Collect open tasks from all three pages. Remove duplicates and sort IDs numerically in ascending order.")
+print("All 23 task IDs match in order with no omissions or duplicates.")

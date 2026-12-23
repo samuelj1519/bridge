@@ -1,0 +1,15 @@
+{
+  "quickCmd": [
+    "node",
+    "tools/check.mjs"
+  ],
+  "fullCmd": [
+    "node",
+    "tools/check.mjs",
+    "--full"
+  ],
+  "targetBranches": [
+    "main"
+  ],
+  "hooksInstalled": true
+}

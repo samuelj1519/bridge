@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.csv text eol=lf
+*.sql text eol=lf
+*.go text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
